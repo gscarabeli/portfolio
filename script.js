@@ -118,6 +118,7 @@ const translations = {
     ph_name: 'Your name', ph_email: 'your@email.com', ph_subject: 'Consulting inquiry / Project / Other', ph_msg: 'Tell me about your project or inquiry...',
     btn_send: 'Send message →',
     footer_made: 'Built with <span>precision</span> — São Paulo, BR',
+    marquee_items: ['<b>C#</b> // .NET', '<b>Azure</b> // Cloud', '<b>JavaScript</b> // ES2024', '<b>SQL</b> // Azure DB', '<b>Python</b>', '<b>React.js</b>', '<b>Process Mining</b> // Celonis', '<b>Accenture</b> // Mid-level Analyst', '<b>São Paulo</b> // BR', '<b>Computer Engineering</b> // 2026', '<b>C2</b> // English', '<b>Open to</b> // Consulting'],
     stat_years: 'Years building', stat_tech: 'Technologies', stat_lang: 'English (C2)',
     stat_lang_level: 'Advanced',
     proj_starflux_desc: 'A C# project exploring flux architecture and data flow patterns. Built to deepen understanding of clean architectural principles and state management.',
@@ -190,7 +191,7 @@ function applyLang(lang) {
   });
   // Update marquee
   const inner = document.getElementById('marquee');
-  const items = t.marquee_items;
+  const items = t.marquee_items || [];
   const html = items.map(i => `<span>${i}</span>`).join('') + items.map(i => `<span>${i}</span>`).join('');
   inner.innerHTML = html;
   const btn = document.getElementById('lang-btn');
